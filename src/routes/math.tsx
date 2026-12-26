@@ -34,6 +34,10 @@ function MathPage() {
         <p className="mt-2 max-w-2xl text-sm text-muted">
           The last payload of a full package is 110,487 bytes.
         </p>
+        <p className="mt-2 max-w-2xl text-sm text-muted">
+          The roof is 20,308 bytes. The sealed file is 31,457,280 bytes, which is 20,308 × 1,549 + 188.
+          The seal head is 40 bytes and the tag is 16.
+        </p>
       </header>
       <ol className="mt-4 grid gap-3">
         {CLAIMS.map((claim, index) => (

@@ -36,5 +36,7 @@ Noise. Map. Plane. Three sheets.
 - The scale is a norm: homogeneous, zero only at the origin, triangle inequality.
 - Each bond direction has `n(3n+1)` edges. At radius 7 that is 154.
 - The boundary of one sheet is `6n` cells. At radius 7 that is 42.
+- The roof is 20,308 bytes. The sealed file is 31,457,280 bytes, which is 20,308 × 1,549 + 188. The seal head is 40 bytes. The AES-GCM tag is 16 bytes.
+- The Math page holds 54 of 54 identities. The seal titles do not allocate the 31,457,280-byte file. The live seal stays on `/poc`.
 
-Run the lattice tests with `cargo test --manifest-path chain/sim/Cargo.toml --offline`.
+Run the lattice tests with `cargo test --manifest-path chain/sim/Cargo.toml --offline`. The seal-size test is `sealed_file_is_1549_roofs_and_188`.

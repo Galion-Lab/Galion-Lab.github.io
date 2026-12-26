@@ -1,6 +1,6 @@
 # The identities, in the order they matter
 
-These are the checks already on the Math page. This note does not add one. I counted 40 claim titles in the list. The groups below name the ones about the hexagon, the block, and the bytes.
+These are the checks already on the Math page. This note does not add one. The groups below name 22 of the titles, about the hexagon, the block, and the bytes. The other titles are in the note on the rest.
 
 ## The hexagon
 

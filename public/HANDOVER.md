@@ -135,7 +135,7 @@ Source of truth: `src/content/notes/`. Copies served on the web: `public/notes/`
 | `08-walk.md` | How to read the site |
 | `09-the-rest.md` | The other Math titles, including the chunk rule |
 
-`src/components/Landing.tsx` calls `mathClaims()` once. At the last check, 41 of 41 held. If you add a claim, update note 09 so the count in that note still matches the number of titles.
+`src/components/Landing.tsx` calls `mathClaims()` once. At the last check, 54 of 54 held. If you add a claim, update note 09 so the count in that note still matches the number of titles.
 
 ## Code map
 
@@ -180,7 +180,7 @@ Assembly comment at the top of `space.s` is the contract:
 - The roof is 20,308 bytes. The sealed sample is 31,457,280 bytes, which is 20,308 × 1,549 + 188.
 - The seal head is 40 bytes. The AES-GCM tag is 16 bytes.
 
-The Rust test to re-run after a lattice change is in `chain/sim`: `cargo test`. The chunk test name is `chunk_n_uses_sector_n_mod_3`.
+The Rust test to re-run after a lattice change is in `chain/sim`: `cargo test`. The chunk test name is `chunk_n_uses_sector_n_mod_3`. The seal-size test name is `sealed_file_is_1549_roofs_and_188`.
 
 ## How to continue
 
@@ -204,7 +204,7 @@ Unsafe next work:
 
 The app is served for the live preview on port 8080. `startup.sh` starts it. Leave the dev server running. `npm run typecheck` must pass before you say a change is done. Look at Landing and at Field after a change: the first heading on `/` is Landing, and Field still has the headings Cell, 2D slice, and Sheet, all layers.
 
-Last verified state when this handover was written: the Proofs page showed 54 of 54 checks hold. The seal card stored a 31,457,280-byte repeated file and a 262,144-byte file with no repeated line. Both decrypted, including after one chunk and after two chunks were rebuilt. A wrong passphrase failed. A flipped byte failed. A second seal matched. A 3,145,728-byte random file was refused. Field still has the headings Cell, 2D slice, and Sheet, all layers.
+Last verified state when this handover was written: the Proofs page showed 54 of 54 checks hold. The Math page stated the roof is 20,308 bytes and the sealed file is 31,457,280 = 20,308 × 1,549 + 188. The Rust test `sealed_file_is_1549_roofs_and_188` passed. The seal card stored a 31,457,280-byte repeated file and a 262,144-byte file with no repeated line. Both decrypted, including after one chunk and after two chunks were rebuilt. A wrong passphrase failed. A flipped byte failed. A second seal matched. A 3,145,728-byte random file was refused. Field still has the headings Cell, 2D slice, and Sheet, all layers.
 
 ## Session memory that the notes compress
 
@@ -389,7 +389,9 @@ These five claims are in `mathClaims` and do not allocate the 31,457,280-byte fi
 - The seal head is 40 bytes and the tag is 16
 - The dense sample is larger than the roof and smaller than the package
 
-The live seal runs on `/poc`, in the card "Bigger than the map". Leave it there. Do not call `proveSeal` from `mathClaims`.
+The Rust test `sealed_file_is_1549_roofs_and_188` checks those same integers. It does not allocate the 31,457,280-byte file.
+
+The Math page states the sizes. The Proofs card "Bigger than the map" states the same integers from `sealIdentities`, then runs the live seal. Leave the live seal on `/poc`. Do not call `proveSeal` from `mathClaims`. Do not allocate the 31,457,280-byte file on Landing or in the math list.
 
 
 

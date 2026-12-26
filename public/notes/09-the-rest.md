@@ -21,5 +21,20 @@ The identities note named the hexagon, the block, and the bytes, and these are t
 - The boundary of the disk is 6n cells
 - The middle sheet pad is the disk
 - Chunk n uses sector n mod 3
+- The field frame is 16 bytes plus 32 bytes a cell
+- The cell map is one cell, eighteen corners
+- The ladder is 44 bytes plus 32 bytes a record
+- The package holds 32 chunks
+- The sector heights repeat
+- A full package takes 6 witness transactions
+- The header is 84 bytes
+- The last payload is 110,487 bytes
+- The roof is 20,308 bytes
+- The sealed file is 1,549 roofs and 188 bytes
+- The seal line is 35 bytes of text and 29 zero bytes
+- The seal head is 40 bytes and the tag is 16
+- The dense sample is larger than the roof and smaller than the package
 
-This note lists 19 remaining titles. The identities note already named 22. 19 plus 22 equals 41, the number of title lines inside mathClaims.
+This note lists 32 remaining titles. The identities note already named 22. 32 plus 22 equals 54, the number of title lines inside mathClaims.
+
+The seal titles check integers. They do not allocate the 31,457,280-byte file. The live seal stays on the Proofs page.

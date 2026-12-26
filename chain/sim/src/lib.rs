@@ -1421,4 +1421,34 @@ mod tests {
         assert_eq!(last, 110487);
         assert_eq!(5 * payload + last, package);
     }
+
+    #[test]
+    fn sealed_file_is_1549_roofs_and_188() {
+        let roof: u64 = 28 + 507 * 40;
+        assert_eq!(roof, 20308);
+        let line: u64 = 64;
+        let repeats: u64 = 491_520;
+        let file = line * repeats;
+        assert_eq!(file, 31_457_280);
+        let copies = file / roof;
+        let remainder = file - copies * roof;
+        assert_eq!(copies, 1549);
+        assert_eq!(remainder, 188);
+        assert_eq!(roof * copies + remainder, file);
+        assert_ne!(file, roof);
+        let text = b"nmp3 cell q=0 r=0 u=-1 0 1 step +1\n";
+        assert_eq!(text.len(), 35);
+        assert_eq!(line as usize - text.len(), 29);
+        let head: u64 = 4 + 4 + 4 + 16 + 12;
+        assert_eq!(head, 40);
+        let tag: u64 = 128 / 8;
+        assert_eq!(tag, 16);
+        assert_ne!(head, tag);
+        let dense: u64 = 262_144;
+        let package: u64 = 2 * 1024 * 1024;
+        let refused: u64 = 3_145_728;
+        assert!(roof < dense && dense < package && package < refused);
+        assert_ne!(file, dense);
+        assert_ne!(file, refused);
+    }
 }

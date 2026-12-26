@@ -8,13 +8,14 @@ import { mathClaims } from "@/lib/mathproof";
 import { HOST, NEXT_BYTES, PACK_BYTES, SIDE } from "@/lib/pack4";
 import { proveSlice } from "@/lib/sliceio";
 import { readCatalog, writeCatalog } from "@/lib/catalog";
-import { DENSE_BYTES, MAP_BYTES, REFUSED_BYTES, denseFile, proveSeal, repeatedFile, writeSeal, type SealRun } from "@/lib/seal";
+import { DENSE_BYTES, MAP_BYTES, REFUSED_BYTES, denseFile, proveSeal, repeatedFile, sealIdentities, writeSeal, type SealRun } from "@/lib/seal";
 
 const HEX = hexProof(0);
 const HYPER = hyperProof();
 const PRISM = prismProof(1, 1);
 const CLAIMS = mathClaims();
 const HELD = CLAIMS.filter((claim) => claim.ok).length;
+const SEAL = sealIdentities();
 
 export const Route = createFileRoute("/poc")({ component: PocPage });
 
@@ -142,6 +143,9 @@ function BiggerCard() {
       <h2 className="font-semibold">Bigger than the map</h2>
       <p className="mt-1 text-sm text-muted">
         The map is {MAP_BYTES.toLocaleString("en-US")} bytes. The file is gzipped, sealed with AES-256-GCM, then stored in the NMPK package. The passphrase is galion-heart-open.
+      </p>
+      <p className="mt-1 font-mono text-xs text-muted">
+        {SEAL.file.toLocaleString("en-US")} = {SEAL.map.toLocaleString("en-US")} × {SEAL.copies.toLocaleString("en-US")} + {SEAL.remainder}. Head {SEAL.head}. Tag {SEAL.tag}. Line {SEAL.text} text and {SEAL.pad} zero bytes. Dense {SEAL.dense.toLocaleString("en-US")}. Refused {SEAL.refused.toLocaleString("en-US")}.
       </p>
       {run.status === "err" ? (
         <p className="mt-1 font-mono text-xs text-muted">{run.text}</p>

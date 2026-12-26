@@ -61,10 +61,20 @@ function PackPage() {
         <p className="mt-5 font-mono text-xs tracking-widest text-brass">L3 · 102⁴ UINT8</p>
         <h1 className="mt-1 text-3xl font-semibold tracking-tight sm:text-4xl">4D pack</h1>
         <p className="mt-3 max-w-2xl text-sm text-muted">
-          The package holds 32 chunks of 65,536 bytes. The header is 84 bytes. A package of 2,097,152 bytes takes 6 witness transactions. PAR1 rebuilds one missing chunk. PAR1 and PAR2 rebuild two missing chunks.
+          A file is stored only when the gzip fits. The catalog ceiling is 2,097,152 bytes. If the gzip, the chunk table, and the two parity blocks exceed that ceiling, the writer throws and the file is not stored. This page does not claim that an arbitrary file larger than 2 MiB fits.
         </p>
         <p className="mt-3 max-w-2xl text-sm text-muted">
-          A package of 2,097,152 bytes splits into 5 payloads of 397,333 bytes and a last payload of 110,487 bytes.
+          The package holds 32 chunks of 65,536 bytes. The header is 84 bytes. PAR1 rebuilds one missing chunk. PAR1 and PAR2 are the two-chunk recovery.
+        </p>
+        <p className="mt-3 max-w-2xl text-sm text-muted">
+          A package of 2,097,152 bytes takes 6 witness transactions. Each full witness payload is 397,333 bytes. The split is 5 payloads of 397,333 bytes and a final payload of 110,487 bytes.
+        </p>
+        <p className="mt-3 max-w-2xl text-sm text-muted">
+          The live AES-256-GCM sealed round-trip is on{" "}
+          <a href="/poc" className="font-semibold text-brass">
+            Proofs
+          </a>
+          , in the card Bigger than the map.
         </p>
         <p className="mt-3 max-w-2xl text-sm text-muted">
           This is a square uint8 cube, side {SIDE}, {PACK_BYTES.toLocaleString()} bytes. It is not the hex disk. Side{" "}
@@ -77,8 +87,21 @@ function PackPage() {
       </header>
 
       <p className="mt-4 max-w-2xl text-sm text-muted">
-        The square cube on this page is not the hex lattice. Hex storage is 3 sectors of 169 cells. Chunks are 64 KB of the gzip. The NMPK package is at most 2 MB and holds the compressed file only when that gzip fits. It does not hold a larger file.
+        The square cube on this page is not the hex lattice. Hex storage is 3 sectors of 169 cells. Chunks are 65,536 bytes of the gzip. The NMPK package ceiling is 2,097,152 bytes. The compressed file is stored only when that gzip fits. A gzip that does not fit is not stored.
       </p>
+
+      <section className="mt-6 overflow-hidden rounded-card border border-line bg-surface">
+        <table className="w-full border-collapse text-sm">
+          <caption className="sr-only">NMPK package limits</caption>
+          <tbody>
+            <Row label="Ceiling" value="2,097,152 bytes. The gzip fits, or the writer throws." />
+            <Row label="Chunks" value="32 chunks of 65,536 bytes" />
+            <Row label="Header" value="84 bytes" />
+            <Row label="Recovery" value="PAR1 rebuilds one missing chunk. PAR1 and PAR2 rebuild two missing chunks." />
+            <Row label="Witness" value="6 transactions. Full payload 397,333 bytes. Final payload 110,487 bytes." />
+          </tbody>
+        </table>
+      </section>
 
       <section className="mt-6 overflow-hidden rounded-card border border-line bg-surface">
         <table className="w-full border-collapse text-sm">
